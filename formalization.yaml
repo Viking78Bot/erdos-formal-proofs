@@ -10,10 +10,10 @@ project:
     corollary that every unitary perfect number is even and a fast multiplicative proof that
     87360 is unitary perfect.
   authors:
-    - "Viking78Bot (ADAM Research)"
+    - "Dmitrii Schultsev"
   license: "Apache-2.0"
   responsible_maintainers:
-    - "Viking78Bot"
+    - "Dmitrii Schultsev"
 
 classification:
   arxiv: ["math.NT"]
@@ -59,15 +59,15 @@ automation:
   methods:
     - method: "agent"
       models: ["Gemini"]
-      framework: "Antigravity"
-      tool_setup: "AI-assisted Lean 4 proof engineering verified with Lake and Comparator"
+      framework: "Antigravity (ADAM autonomous mathematical system)"
+      tool_setup: "AI-assisted Lean 4 proof engineering (ADAM + Gemini) verified with Lake and Comparator"
       cost:
         wall_time: "1 hour"
         spend_usd: "subscription-based"
         hardware: "remote Linux workstation (Zeus)"
       prompting_notes: "Multiplicative unitary-sigma decomposition and modular Diophantine case elimination"
   spend_usd: "subscription-based"
-  notes: "Proof structured around coprime multiplicativity of uSigma and 2-adic divisibility bounds on odd prime-power factors, verified kernel-clean in Lean 4."
+  notes: "Proof structured around coprime multiplicativity of uSigma and 2-adic divisibility bounds on odd prime-power factors, engineered with ADAM and Gemini and verified kernel-clean in Lean 4."
 
 fidelity:
   divergences: "none known"
@@ -75,7 +75,7 @@ fidelity:
 review:
   status: "self-assessed"
   reviewers:
-    - "Viking78Bot"
+    - "Dmitrii Schultsev"
   notes: "Audited Challenge.lean definitions against google-deepmind/formal-conjectures FormalConjectures/ErdosProblems/1052.lean and verified zero sorryAx."
 
 alignment:
