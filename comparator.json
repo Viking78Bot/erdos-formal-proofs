@@ -1,0 +1,20 @@
+{
+  "challenge_module": "Challenge",
+  "solution_module": "Solution",
+  "definition_names": [
+    "Erdos1052.properUnitaryDivisors",
+    "Erdos1052.IsUnitaryPerfect"
+  ],
+  "theorem_names": [
+    "Erdos1052.subbarao_warren_v2_le_two",
+    "Erdos1052.even_of_isUnitaryPerfect",
+    "Erdos1052.isUnitaryPerfect_v2_le_two_iff",
+    "Erdos1052.isUnitaryPerfect_87360"
+  ],
+  "permitted_axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+  ],
+  "enable_nanoda": true
+}

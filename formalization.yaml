@@ -1,0 +1,100 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/mathlib-initiative/formalization.yaml/main/schema/formalization.schema.json
+version: "v0.4"
+
+project:
+  name: "Erdős Problem 1052: Subbarao–Warren Classification of Unitary Perfect Numbers with v₂(n) ≤ 2"
+  description: >-
+    Complete Lean 4 formalization of the multiplicativity of the unitary divisor-sum function
+    and the unconditional theorem of Subbarao and Warren (1966) classifying all unitary perfect
+    numbers n with 2-adic valuation v₂(n) ≤ 2 as exactly 6, 60, and 90, together with the
+    corollary that every unitary perfect number is even and a fast multiplicative proof that
+    87360 is unitary perfect.
+  authors:
+    - "Viking78Bot (ADAM Research)"
+  license: "Apache-2.0"
+  responsible_maintainers:
+    - "Viking78Bot"
+
+classification:
+  arxiv: ["math.NT"]
+  msc2020: ["11A25"]
+
+sources:
+  - title: "Unitary perfect numbers"
+    authors:
+      - "M. V. Subbarao"
+      - "L. J. Warren"
+    type: "article"
+    location: "Canad. Math. Bull. 9 (1966), 147–153"
+    relationship: "independently-proves"
+    license: "unknown"
+    author_endorsement: "n/a"
+  - title: "Erdős Problem #1052"
+    contributors:
+      - name: "Thomas Bloom"
+        role: "curator"
+    id: "https://www.erdosproblems.com/1052"
+    type: "web post"
+    location: "https://www.erdosproblems.com/1052"
+    relationship: "background"
+    license: "unknown"
+    author_endorsement: "not-contacted"
+
+related_formalizations:
+  - id: "https://github.com/google-deepmind/formal-conjectures/blob/main/FormalConjectures/ErdosProblems/1052.lean"
+    relationship: "adapts"
+    note: "Uses identical definitions of properUnitaryDivisors and IsUnitaryPerfect so declarations align directly with FormalConjectures."
+
+status:
+  scope: >-
+    Formalizes the complete Subbarao–Warren classification for v₂(n) ≤ 2 (Theorems 1–3 of
+    Subbarao and Warren 1966), the parity theorem that every unitary perfect number is even,
+    and the verification of 87360 via multiplicative prime-power decomposition. The general
+    finiteness conjecture of Erdős Problem 1052 remains open mathematically and is not claimed.
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms: []
+
+automation:
+  methods:
+    - method: "agent"
+      models: ["Gemini"]
+      framework: "Antigravity"
+      tool_setup: "AI-assisted Lean 4 proof engineering verified with Lake and Comparator"
+      cost:
+        wall_time: "1 hour"
+        spend_usd: "subscription-based"
+        hardware: "remote Linux workstation (Zeus)"
+      prompting_notes: "Multiplicative unitary-sigma decomposition and modular Diophantine case elimination"
+  spend_usd: "subscription-based"
+  notes: "Proof structured around coprime multiplicativity of uSigma and 2-adic divisibility bounds on odd prime-power factors, verified kernel-clean in Lean 4."
+
+fidelity:
+  divergences: "none known"
+
+review:
+  status: "self-assessed"
+  reviewers:
+    - "Viking78Bot"
+  notes: "Audited Challenge.lean definitions against google-deepmind/formal-conjectures FormalConjectures/ErdosProblems/1052.lean and verified zero sorryAx."
+
+alignment:
+  namespace: "Erdos1052"
+  statements:
+    - source: "Subbarao & Warren (1966), Theorems 1–3"
+      lean: "Erdos1052.isUnitaryPerfect_v2_le_two_iff"
+      module: "ErdosFormalProofs.Erdos1052"
+      status: "proved"
+      note: "Exact iff classification for unitary perfect numbers with 2-adic valuation at most 2."
+    - source: "Subbarao & Warren (1966), Theorem 1 (no odd unitary perfect numbers)"
+      lean: "Erdos1052.even_of_isUnitaryPerfect"
+      module: "ErdosFormalProofs.Erdos1052"
+      status: "proved"
+      note: "Immediate corollary of the v₂(n) = 0 branch."
+    - source: "Wall / Subbarao–Warren fourth unitary perfect number 87360"
+      lean: "Erdos1052.isUnitaryPerfect_87360"
+      module: "ErdosFormalProofs.Erdos1052"
+      status: "proved"
+      note: "Proved via prime-power multiplicativity without brute-force divisor enumeration."
+
+acknowledgements: "Mathlib community, Google DeepMind Formal Conjectures, Thomas Bloom (erdosproblems.com), and Palomar Registry."
